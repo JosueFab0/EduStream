@@ -25,10 +25,15 @@ La carpeta raíz debe contener pom.xml y las carpetas src y sql.
 -------------------------------
 1. Iniciar MySQL Server y abrir una conexión administrativa en Workbench.
 2. En una instalación nueva, abrir sql/edustream_db.sql y ejecutar el archivo
-   completo. Crea edustream_db, sus tablas y datos de demostración.
+   completo. Crea edustream_db, sus tablas y datos de demostración, incluidos
+   dos profesores y cursos separados para cada uno.
 3. Abrir sql/usuario_aplicacion.example.sql, sustituir la contraseña de ejemplo
    por una contraseña propia y ejecutar el archivo. Crea la cuenta
    edustream_app con permisos de lectura y escritura sobre la base.
+
+Para agregar el segundo profesor a una base edustream_db que ya existe, ejecutar
+sql/agregar_segundo_profesor.sql. El script agrega la cuenta y sus cursos sin
+duplicarlos si se ejecuta de nuevo.
 
 Si ya existe una base con datos, realizar un respaldo y revisar la compatibilidad
 antes de ejecutar el script. El script inicial no sustituye una migración.
@@ -89,6 +94,10 @@ bin/startup.bat; para detenerlo, bin/shutdown.bat.
 -------------------------
 Profesor:
 Correo: profe@edustream.com
+Contraseña: 123456
+
+Segundo profesor:
+Correo: maria@edustream.com
 Contraseña: 123456
 
 Estudiante:

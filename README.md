@@ -65,9 +65,12 @@ Copiar `target/edustream.war` a la carpeta `webapps` de Tomcat 9 e iniciar el se
 | Rol | Correo | Contraseña |
 | --- | --- | --- |
 | Profesor | `profe@edustream.com` | `123456` |
+| Segundo profesor | `maria@edustream.com` | `123456` |
 | Estudiante | `juan@correo.com` | `123456` |
 
 Estas cuentas se crean con el archivo SQL inicial y están destinadas a demostración. Las contraseñas se almacenan mediante PBKDF2. Las credenciales de conexión a MySQL se obtienen de las variables de entorno.
+
+Cada profesor consulta y administra únicamente los cursos asociados a su cuenta. En una base existente, ejecutar `sql/agregar_segundo_profesor.sql` para añadir el segundo profesor y dos cursos propios.
 
 ## Estructura
 
