@@ -31,16 +31,9 @@ CREATE TABLE inscripciones (
 -- Diferencias: contraseñas derivadas, claves obligatorias y restricción de duplicados.
 INSERT INTO usuarios(nombre,email,password,rol) VALUES
  ('Admin Profesor','profe@edustream.com','pbkdf2$210000$RWR1U3RyZWFtRGVtbzIwMjY=$EmzvWQI5CGb+AKL+p/Z0ltUUCT0BsPIIV1+5B/AeBg0=','PROFESOR'),
- ('María Profesora','maria@edustream.com','pbkdf2$210000$RWR1U3RyZWFtRGVtbzIwMjY=$EmzvWQI5CGb+AKL+p/Z0ltUUCT0BsPIIV1+5B/AeBg0=','PROFESOR'),
  ('Juan Estudiante','juan@correo.com','pbkdf2$210000$RWR1U3RyZWFtRGVtbzIwMjY=$EmzvWQI5CGb+AKL+p/Z0ltUUCT0BsPIIV1+5B/AeBg0=','ESTUDIANTE');
 INSERT INTO cursos(nombre_curso,descripcion,id_profesor) VALUES
- ('Java SE Avanzado','Dominio de POO y colecciones.',(SELECT id_usuario FROM usuarios WHERE email='profe@edustream.com')),
- ('Desarrollo Web con Java EE','Servlets, JSP y JDBC.',(SELECT id_usuario FROM usuarios WHERE email='profe@edustream.com')),
- ('Fundamentos de SQL','Consultas, tablas y relaciones en bases de datos.',(SELECT id_usuario FROM usuarios WHERE email='maria@edustream.com')),
- ('Programación Orientada a Objetos','Clases, objetos, herencia e interfaces con Java.',(SELECT id_usuario FROM usuarios WHERE email='maria@edustream.com'));
+ ('Java SE Avanzado','Dominio de POO y colecciones.',1),
+ ('Desarrollo Web con Java EE','Servlets, JSP y JDBC.',1);
 -- Inscripción inicial para demostrar la relación y la vista del profesor.
-INSERT INTO inscripciones(id_estudiante,id_curso,fecha_inscripcion)
-SELECT u.id_usuario,c.id_curso,CURRENT_DATE
-FROM usuarios u CROSS JOIN cursos c
-WHERE u.email='juan@correo.com' AND c.nombre_curso='Java SE Avanzado'
-  AND c.id_profesor=(SELECT id_usuario FROM usuarios WHERE email='profe@edustream.com');
+INSERT INTO inscripciones(id_estudiante,id_curso,fecha_inscripcion) VALUES(2,1,CURRENT_DATE);
